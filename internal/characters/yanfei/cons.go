@@ -54,3 +54,15 @@ func (c *char) c4() {
 		Expires:    c.Core.F + 15*60,
 	})
 }
+
+// If she does not have any Scarlet Seals, when she hits an opponent with a Normal Attack or when the Brilliance effect grants her a Scarlet Seal, she will gain an additional Scarlet Seal.
+// Additionally, each Scarlet Seal consumed will increase this Charged Attack's CRIT Rate by 5%.
+func (c *char) hasC6Enlightened() bool {
+	if c.Base.Cons < 6 {
+		return false
+	}
+	if c.Enlightened != character.EnlightenedYang {
+		return false
+	}
+	return true
+}

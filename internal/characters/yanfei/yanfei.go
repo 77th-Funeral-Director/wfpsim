@@ -19,7 +19,7 @@ type char struct {
 	a1Buff            []float64
 }
 
-func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
+func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
 	c := char{}
 	c.Character = tmpl.NewWithWrapper(s, w)
 
@@ -37,6 +37,14 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 	if c.Base.Cons >= 1 {
 		c.sealStamReduction = 0.25
 	}
+	enlightened, ok := p.Params["enlightened"]
+	if !ok {
+		// default hexerei is enabled
+		enlightened = 1
+	}
+	if enlightened != 0 {
+		c.Enlightened = character.EnlightenedYang
+	}
 
 	w.Character = &c
 
@@ -51,6 +59,7 @@ func (c *char) Init() error {
 	if c.Base.Cons >= 2 {
 		c.c2()
 	}
+	c.enlightenedInit()
 	return nil
 }
 

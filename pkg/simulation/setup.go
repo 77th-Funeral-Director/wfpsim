@@ -15,6 +15,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/keys"
+	"github.com/genshinsim/gcsim/pkg/core/player"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	"github.com/genshinsim/gcsim/pkg/enemy"
 	"github.com/genshinsim/gcsim/pkg/modifier"
@@ -24,7 +25,6 @@ import (
 const (
 	nightsoulBurstICDStatus = "nightsoul-burst-icd"
 	geoResKey               = "geo-res"
-	GrandAccordKey          = "grand-accord"
 	grandAccordCastKey      = "grand-accord-cast"
 	grandAccordICDKey       = "grand-accord-icd"
 )
@@ -539,7 +539,7 @@ func setupGrandAccord(core *core.Core) {
 			return
 		}
 		core.Status.Add(grandAccordICDKey, 18*60)
-		core.Status.Add(GrandAccordKey, 30*60)
+		core.Status.Add(player.GrandAccordKey, 30*60)
 		core.Events.Emit(event.OnGrandAccord)
 	}
 	core.Events.Subscribe(event.OnSkill, hook, "grand-accord")

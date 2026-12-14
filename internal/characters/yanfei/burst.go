@@ -98,19 +98,29 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 }
 
 // Recurring task to add seals every second while burst is up
+
+// Enhanced C6:
+// Yanfei can hold 1 additional maximum Scarlet Seal.
+// If she does not have any Scarlet Seals, when she hits an opponent with a Normal Attack
+// or when the Brilliance effect grants her a Scarlet Seal, she will gain an additional Scarlet Seal.
 func (c *char) burstAddSealHook() func() {
 	return func() {
 		if !c.StatusIsActive(burstBuffKey) {
 			return
 		}
 		if c.sealCount < c.maxTags {
-			c.sealCount++
+			if c.sealCount == 0 && c.hasC6Enlightened() {
+				c.sealCount += 2
+				c.Core.Log.NewEvent("yanfei gained a bonus seal from C6 on Brilliance", glog.LogCharacterEvent, c.Index()).
+					Write("current_seals", c.sealCount)
+			} else {
+				c.sealCount++
+				c.Core.Log.NewEvent("yanfei gained seal from Brilliance", glog.LogCharacterEvent, c.Index()).
+					Write("current_seals", c.sealCount)
+			}
 		}
+
 		c.AddStatus(sealBuffKey, 600, true)
-
-		c.Core.Log.NewEvent("yanfei gained seal from burst", glog.LogCharacterEvent, c.Index()).
-			Write("current_seals", c.sealCount)
-
 		c.Core.Tasks.Add(c.burstAddSealHook(), 60)
 	}
 }

@@ -8,6 +8,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/combat"
 	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
+	"github.com/genshinsim/gcsim/pkg/core/player/character"
 )
 
 var (
@@ -57,13 +58,28 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 	}
 	radius := chargeRadius[c.sealCount]
 	// TODO: Not sure of snapshot timing
-	c.Core.QueueAttack(
-		ai,
-		combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, radius),
-		chargeHitmark-windup,
-		chargeHitmark-windup,
-		c.makeA4CB(),
-	)
+	c.QueueCharTask(func() {
+		snap := c.Snapshot(&ai)
+		if c.Enlightened == character.EnlightenedYang {
+			if c.sealCount == c.maxTags {
+				snap.Stats[attributes.PyroP] += 0.2
+			}
+		}
+
+		// Enhanced C6:
+		// Additionally, each Scarlet Seal consumed will increase this Charged Attack's CRIT Rate by 5%.
+		if c.hasC6Enlightened() {
+			snap.Stats[attributes.CR] += 0.05 * float64(c.sealCount)
+		}
+
+		c.Core.QueueAttackWithSnap(
+			ai,
+			snap,
+			combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, radius),
+			0,
+			c.makeA4CB(),
+		)
+	}, chargeHitmark-windup)
 
 	c.Core.Log.NewEvent("yanfei charge attack consumed seals", glog.LogCharacterEvent, c.Index()).
 		Write("current_seals", c.sealCount)
