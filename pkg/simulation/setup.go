@@ -24,6 +24,9 @@ import (
 const (
 	nightsoulBurstICDStatus = "nightsoul-burst-icd"
 	geoResKey               = "geo-res"
+	GrandAccordKey          = "grand-accord"
+	grandAccordCastKey      = "grand-accord-cast"
+	grandAccordICDKey       = "grand-accord-icd"
 )
 
 // first is 0 because you can't proc it without the natlan character
@@ -499,6 +502,48 @@ func setupAscendantGleam(core *core.Core) {
 	}
 	core.Events.Subscribe(event.OnSkill, hook, "ascendant-gleam-on-skill")
 	core.Events.Subscribe(event.OnBurst, hook, "ascendant-gleam-on-burst")
+}
+
+func setupGrandAccord(core *core.Core) {
+	if !core.Player.HasAccord() {
+		return
+	}
+
+	hook := func(args ...any) {
+		char := core.Player.ActiveChar()
+		if char.Enlightened == character.EnlightenedNone {
+			return
+		}
+
+		char.AddStatus(grandAccordCastKey, 8*60, true)
+		if core.Status.Duration(grandAccordICDKey) > 0 {
+			return
+		}
+
+		// look for other char with complementary Enlightened status
+		found := false
+		for _, c := range core.Player.Chars() {
+			if c.Index() == char.Index() {
+				continue
+			}
+			if !char.Enlightened.Complementary(c.Enlightened) {
+				continue
+			}
+			if !char.StatusIsActive(grandAccordCastKey) {
+				continue
+			}
+			found = true
+			break
+		}
+		if !found {
+			return
+		}
+		core.Status.Add(grandAccordICDKey, 18*60)
+		core.Status.Add(GrandAccordKey, 30*60)
+		core.Events.Emit(event.OnGrandAccord)
+	}
+	core.Events.Subscribe(event.OnSkill, hook, "grand-accord")
+	core.Events.Subscribe(event.OnBurst, hook, "grand-accord")
 }
 
 func (s *Simulation) handleEnergy() {

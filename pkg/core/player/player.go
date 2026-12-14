@@ -379,3 +379,32 @@ func (h *Handler) GetHexereiCount() int {
 
 	return count
 }
+
+func (h *Handler) HasAccord() bool {
+	chars := h.Chars()
+	yin, yang, both := 0, 0, 0
+	for _, char := range chars {
+		switch char.Enlightened {
+		case character.EnlightenedYin:
+			yin++
+		case character.EnlightenedYang:
+			yang++
+		case character.EnlightenedBoth:
+			both++
+		}
+	}
+
+	if yin > 0 && (yang+both) > 0 {
+		return true
+	}
+
+	if yang > 0 && (yin+both) > 0 {
+		return true
+	}
+
+	if both > 1 {
+		return true
+	}
+
+	return false
+}

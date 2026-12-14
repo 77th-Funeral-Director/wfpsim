@@ -62,9 +62,10 @@ func New(cfg *info.ActionList, eval action.Evaluator, c *core.Core) (*Simulation
 		return nil, err
 	}
 
-	// nightsoul and ascendant gleam require char stats to be initialized
+	// nightsoul, ascendant gleam, grand accord require char stats to be initialized
 	setupNightsoulBurst(c)
 	setupAscendantGleam(c)
+	setupGrandAccord(c)
 
 	for _, collector := range stats.Collectors() {
 		enabled := cfg.Settings.CollectStats
