@@ -101,7 +101,7 @@ func (c *char) enlightenedInit() {
 		Base:         modifier.NewBase("Yanfei Grand Accord", -1),
 		AffectedStat: attributes.PyroP,
 		Amount: func() []float64 {
-			if !c.StatusIsActive(player.GrandAccordKey) {
+			if c.Core.Status.Duration(player.GrandAccordKey) == 0 {
 				return nil
 			}
 			return m
