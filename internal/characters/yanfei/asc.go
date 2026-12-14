@@ -5,7 +5,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/combat"
 	"github.com/genshinsim/gcsim/pkg/core/info"
-	"github.com/genshinsim/gcsim/pkg/core/player"
+	"github.com/genshinsim/gcsim/pkg/core/keys"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
@@ -91,7 +91,7 @@ func (c *char) enlightenedInit() {
 		Base:         modifier.NewBase("Yanfei Grand Accord", -1),
 		AffectedStat: attributes.PyroP,
 		Amount: func() []float64 {
-			if c.Core.Status.Duration(player.GrandAccordKey) == 0 {
+			if c.Core.Status.Duration(keys.GrandAccordKey) == 0 {
 				return nil
 			}
 			return m
