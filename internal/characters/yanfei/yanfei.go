@@ -17,6 +17,7 @@ type char struct {
 	sealCount         int
 	burstBuff         []float64
 	a1Buff            []float64
+	hasAccord         bool
 }
 
 func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {

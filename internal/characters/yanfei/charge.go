@@ -8,7 +8,6 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/combat"
 	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
-	"github.com/genshinsim/gcsim/pkg/core/player/character"
 )
 
 var (
@@ -60,7 +59,7 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 	// TODO: Not sure of snapshot timing
 	c.QueueCharTask(func() {
 		snap := c.Snapshot(&ai)
-		if c.Enlightened == character.EnlightenedYang {
+		if c.hasAccord {
 			if c.sealCount == c.maxTags {
 				snap.Stats[attributes.PyroP] += 0.2
 			}

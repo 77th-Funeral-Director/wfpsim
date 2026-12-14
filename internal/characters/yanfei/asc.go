@@ -78,6 +78,11 @@ func (c *char) enlightenedInit() {
 		return
 	}
 
+	c.hasAccord = c.Core.Player.HasAccord()
+	if !c.hasAccord {
+		return
+	}
+
 	c.Core.Events.Subscribe(event.OnEnemyDamage, func(args ...interface{}) {
 		atk := args[1].(*info.AttackEvent)
 		if atk.Info.ActorIndex != c.Index() {
