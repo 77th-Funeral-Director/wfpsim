@@ -71,7 +71,7 @@ func (c *char) addC6AccordCD() {
 	if c.Base.Cons < 6 {
 		return
 	}
-	if c.hasAccord {
+	if !c.hasAccord {
 		return
 	}
 
