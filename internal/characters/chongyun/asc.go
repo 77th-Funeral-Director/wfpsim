@@ -135,6 +135,6 @@ func (c *char) enlightenedInit() {
 
 	if c.Base.Cons >= 6 {
 		c.c6AccordCDM = make([]float64, attributes.EndStatType)
-		c.c6AccordCDM[attributes.CR] = 0.6
+		c.c6AccordCDM[attributes.CD] = 0.6
 	}
 }

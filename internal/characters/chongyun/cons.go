@@ -77,7 +77,7 @@ func (c *char) addC6AccordCD() {
 
 	c.AddStatMod(character.StatMod{
 		Base:         modifier.NewBaseWithHitlag(c6AccordKey, 12*60),
-		AffectedStat: attributes.CR,
+		AffectedStat: attributes.CD,
 		Amount: func() []float64 {
 			return c.c6AccordCDM
 		},
