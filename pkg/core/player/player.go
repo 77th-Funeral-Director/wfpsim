@@ -27,8 +27,6 @@ const (
 	MaxStam      = 240
 	StamCDFrames = 90
 	SwapCDFrames = 60
-
-	GrandAccordKey = "grand-accord"
 )
 
 type Handler struct {
