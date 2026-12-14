@@ -10,7 +10,10 @@ import (
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
 
-const c4ICDKey = "chongyun-c4-icd"
+const (
+	c4ICDKey    = "chongyun-c4-icd"
+	c6AccordKey = "chongyun-c6-accord-cd"
+)
 
 // Chongyun regenerates 1 Energy every time he hits an opponent affected by Cryo.
 // This effect can only occur once every 2s.
@@ -60,4 +63,23 @@ func (c *char) c6() {
 			},
 		})
 	}
+}
+
+// Accord: Chongyun's CRIT DMG is increased by 60% for 12s upon using Spirit Blade: Chonghua's Layered Frost or Spirit Blade: Cloud-Parting Star.
+
+func (c *char) addC6AccordCD() {
+	if c.Base.Cons < 6 {
+		return
+	}
+	if c.hasAccord {
+		return
+	}
+
+	c.AddStatMod(character.StatMod{
+		Base:         modifier.NewBaseWithHitlag(c6AccordKey, 12*60),
+		AffectedStat: attributes.CR,
+		Amount: func() []float64 {
+			return c.c6AccordCDM
+		},
+	})
 }
