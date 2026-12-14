@@ -49,6 +49,9 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 		Durability: 25,
 		Mult:       charge[c.sealCount][c.TalentLvlAttack()],
 	}
+	if c.hasAccord {
+		ai.Mult *= 2.4
+	}
 
 	// add windup if we're in idle or swap only
 	windup := 16

@@ -4,7 +4,6 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/combat"
-	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
@@ -66,6 +65,9 @@ func (c *char) makeA4CB() info.AttackCBFunc {
 			HitlagFactor:       0.05,
 			CanBeDefenseHalted: true,
 		}
+		if c.hasAccord {
+			ai.Mult *= 2.4
+		}
 		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(trg, nil, 3.5), 10, 10)
 	}
 }
@@ -82,18 +84,6 @@ func (c *char) enlightenedInit() {
 	if !c.hasAccord {
 		return
 	}
-
-	c.Core.Events.Subscribe(event.OnEnemyDamage, func(args ...interface{}) {
-		atk := args[1].(*info.AttackEvent)
-		if atk.Info.ActorIndex != c.Index() {
-			return
-		}
-		if atk.Info.AttackTag != attacks.AttackTagExtra {
-			return
-		}
-
-		atk.Info.Mult *= 2.4
-	}, "yanfei-enlightened-charge")
 
 	m := make([]float64, attributes.EndStatType)
 	m[attributes.PyroP] = 0.3

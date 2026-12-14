@@ -40,7 +40,7 @@ func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) er
 	}
 	enlightened, ok := p.Params["enlightened"]
 	if !ok {
-		// default hexerei is enabled
+		// default enlightened is enabled
 		enlightened = 1
 	}
 	if enlightened != 0 {

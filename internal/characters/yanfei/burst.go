@@ -111,7 +111,7 @@ func (c *char) burstAddSealHook() func() {
 		if c.sealCount < c.maxTags {
 			if c.sealCount == 0 && c.hasC6Enlightened() {
 				c.sealCount += 2
-				c.Core.Log.NewEvent("yanfei gained a bonus seal from C6 on Brilliance", glog.LogCharacterEvent, c.Index()).
+				c.Core.Log.NewEvent("yanfei gained 2 seals from C6 on Brilliance", glog.LogCharacterEvent, c.Index()).
 					Write("current_seals", c.sealCount)
 			} else {
 				c.sealCount++
