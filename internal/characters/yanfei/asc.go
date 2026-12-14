@@ -5,6 +5,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/combat"
 	"github.com/genshinsim/gcsim/pkg/core/info"
+	"github.com/genshinsim/gcsim/pkg/core/keys"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
@@ -64,6 +65,36 @@ func (c *char) makeA4CB() info.AttackCBFunc {
 			HitlagFactor:       0.05,
 			CanBeDefenseHalted: true,
 		}
+		if c.hasAccord {
+			ai.Mult *= 2.4
+		}
 		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(trg, nil, 3.5), 10, 10)
 	}
+}
+
+// Liyue Passive Contract: Charged Attacks deal 240% of their original DMG.
+// Additionally, Yanfei gains the Sealed Verdict effect when she reaches the maximum number of Scarlet Seals: Her next Charged Attack gains a 20% Pyro DMG Bonus.
+// Grand Accord: Gain a 30% Pyro DMG Bonus.
+func (c *char) enlightenedInit() {
+	if c.Enlightened != character.EnlightenedYang {
+		return
+	}
+
+	c.hasAccord = c.Core.Player.HasAccord()
+	if !c.hasAccord {
+		return
+	}
+
+	m := make([]float64, attributes.EndStatType)
+	m[attributes.PyroP] = 0.3
+	c.AddStatMod(character.StatMod{
+		Base:         modifier.NewBase("Yanfei Grand Accord", -1),
+		AffectedStat: attributes.PyroP,
+		Amount: func() []float64 {
+			if c.Core.Status.Duration(keys.GrandAccordKey) == 0 {
+				return nil
+			}
+			return m
+		},
+	})
 }
