@@ -24,7 +24,6 @@ import (
 const (
 	nightsoulBurstICDStatus = "nightsoul-burst-icd"
 	geoResKey               = "geo-res"
-	GrandAccordKey          = "grand-accord"
 	grandAccordCastKey      = "grand-accord-cast"
 	grandAccordICDKey       = "grand-accord-icd"
 )
@@ -539,7 +538,7 @@ func setupGrandAccord(core *core.Core) {
 			return
 		}
 		core.Status.Add(grandAccordICDKey, 18*60)
-		core.Status.Add(GrandAccordKey, 30*60)
+		core.Status.Add(keys.GrandAccordKey, 30*60)
 		core.Events.Emit(event.OnGrandAccord)
 	}
 	core.Events.Subscribe(event.OnSkill, hook, "grand-accord")
