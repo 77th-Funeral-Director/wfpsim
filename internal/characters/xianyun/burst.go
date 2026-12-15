@@ -30,6 +30,8 @@ const (
 	// purely needed because of kazuha a1 right now
 	lossKey = "xianyun-burst-loss-icd"
 	lossIcd = 3
+
+	starwickerAbilKey = "Starwicker"
 )
 
 // TODO: dummy frame data from shenhe
@@ -81,17 +83,18 @@ func (c *char) burstCast() {
 			Bonus:   c.Stat(attributes.Heal),
 		})
 
-		c.AddStatus(burstKey, burstDuration, false)
+		c.AddStatus(burstKey, burstDuration+c.addBurstDuration(), false)
 
 		c.c6()
 
 		for _, char := range c.Core.Player.Chars() {
 			// Due to the mechanism for how other characters check if they can do higher jumps
 			// The other characters need to have the buff status on themselves.
-			char.AddStatus(player.XianyunAirborneBuff, burstDuration, false)
+			char.AddStatus(player.XianyunAirborneBuff, burstDuration+c.addBurstDuration(), false)
 		}
 
 		c.adeptalAssistStacks = 8
+		c.c4AdeptalAssistStacks = 2
 
 		// TODO: From the frames sheet the heal timings are kind of all over the place
 		for i := burstHeal; i <= burstHeal+burstDuration; i += 2.5 * 60 {
@@ -141,7 +144,7 @@ func (c *char) burstPlungeDoTTrigger() {
 		aoe := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, burstDoTRadius)
 		ai := info.AttackInfo{
 			ActorIndex: c.Index(),
-			Abil:       "Starwicker",
+			Abil:       starwickerAbilKey,
 			AttackTag:  attacks.AttackTagElementalBurst,
 			ICDTag:     attacks.ICDTagElementalBurst,
 			ICDGroup:   attacks.ICDGroupDefault,

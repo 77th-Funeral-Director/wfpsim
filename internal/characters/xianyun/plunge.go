@@ -119,7 +119,7 @@ func (c *char) driftcloudWave() action.Info {
 		snap := c.Snapshot(&ai)
 		c.c6mod(&snap)
 
-		c.Core.QueueAttackWithSnap(ai, snap, skillArea, 0, c.particleCB(), c.a1cb(), c.c4cb())
+		c.Core.QueueAttackWithSnap(ai, snap, skillArea, 0, c.particleCB(), c.a1cb(), c.c1EnhanceA1CB(), c.c4cb(), c.c4AddAdeptalAssistanceStacks(), c.c6DefShredCB())
 
 		// reset window after leap
 		c.DeleteStatus(skillStateKey)

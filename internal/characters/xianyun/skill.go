@@ -82,6 +82,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 	}
 	// C2: After using White Clouds at Dawn, Xianyun's ATK will be increased by 20% for 15s.
 	c.c2buff()
+	c.c2PartyBuff()
 
 	// This should only hit enemies once at most
 	// During each Cloud Transmogrification state Xianyun enters, Skyladder may be used up to 3 times and only 1 instance of Skyladder DMG can be dealt to any one opponent.
