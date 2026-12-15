@@ -46,6 +46,7 @@ func (c *char) Init() error {
 		c.c6()
 	}
 	c.enlightenedInit()
+	c.c6Init()
 	return nil
 }
 

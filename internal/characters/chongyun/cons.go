@@ -65,9 +65,22 @@ func (c *char) c6() {
 	}
 }
 
+func (c *char) c6Init() {
+	if c.Base.Cons < 6 {
+		return
+	}
+
+	if !c.hasAccord {
+		return
+	}
+
+	c.c6AccordCDM = make([]float64, attributes.EndStatType)
+	c.c6AccordCDM[attributes.CD] = 0.6
+}
+
 // Accord: Chongyun's CRIT DMG is increased by 60% for 12s upon using Spirit Blade: Chonghua's Layered Frost or Spirit Blade: Cloud-Parting Star.
 
-func (c *char) addC6AccordCD() {
+func (c *char) c6AccordOnSkillBurst() {
 	if c.Base.Cons < 6 {
 		return
 	}
