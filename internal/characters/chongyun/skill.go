@@ -30,6 +30,8 @@ func init() {
 }
 
 func (c *char) Skill(p map[string]int) (action.Info, error) {
+	c.c6AccordOnSkillBurst()
+
 	ai := info.AttackInfo{
 		ActorIndex:         c.Index(),
 		Abil:               "Spirit Blade: Chonghua's Layered Frost",
@@ -53,7 +55,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 	// if the field is still up then need to invalidate existing a4 task and do damage before resnapshotting for new a4
 	// need to do this before the new skill area is determined
 	if c.Core.Status.Duration(skillFieldKey) > 0 {
-		c.a4(skillHitmark+45, c.Core.F, true) // ~45f from field expiring
+		c.a4(skillHitmark+45, c.Core.F, true, 1.0) // ~45f from field expiring
 	}
 
 	// handle field damage / skill area
@@ -88,7 +90,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 	}
 
 	// handle field expiry (a4) on field end via expiry
-	c.a4(655, c.Core.F, false)
+	c.a4(655, c.Core.F, false, 1.0)
 
 	c.SetCDWithDelay(action.ActionSkill, 900, 34)
 
