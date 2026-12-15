@@ -97,7 +97,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		}
 		// check for breakthrough
 		if c.Core.Rand.Float64() < 0.34 {
-			c.breakthrough = true
+			c.addBreakthrough()
 			c.Core.Log.NewEvent("breakthrough state added", glog.LogCharacterEvent, c.Index())
 		}
 		// TODO: icd on this??
@@ -128,11 +128,13 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 
 		// activate c4 if relevant
 		// TODO: check if this is accurate
+		// Increases all party members' Max HP by 15% for 25s for every opponent marked by Lifeline when the Lifeline explodes.
+		// A maximum increase of 60% Max HP can be attained in this manner.
 		if c.Base.Cons >= 4 && c.c4count > 0 {
 			m := make([]float64, attributes.EndStatType)
-			m[attributes.HPP] = float64(c.c4count) * 0.1
-			if m[attributes.HPP] > 0.4 {
-				m[attributes.HPP] = 0.4
+			m[attributes.HPP] = float64(c.c4count) * 0.15
+			if m[attributes.HPP] > 0.6 {
+				m[attributes.HPP] = 0.6
 			}
 			c.Core.Log.NewEvent("c4 activated", glog.LogCharacterEvent, c.Index()).
 				Write("enemies count", c.c4count)

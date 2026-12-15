@@ -19,7 +19,10 @@ var (
 
 var aimedHitmarks = []int{15, 86}
 
-const aimedBarbHitmark = 32
+const (
+	aimedBarbHitmark = 32
+	breakthroughKey  = "Breakthrough Barb"
+)
 
 func init() {
 	aimedFrames = make([][]int, 2)
@@ -59,20 +62,21 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 	weakspot := p["weakspot"]
 
 	if c.breakthrough && hold == attacks.AimParamLv1 {
-		c.breakthrough = false
+		c.removeBreakthrough()
 		c.Core.Log.NewEvent("breakthrough state deleted", glog.LogCharacterEvent, c.Index())
 
 		ai := info.AttackInfo{
-			ActorIndex:   c.Index(),
-			Abil:         "Breakthrough Barb",
-			AttackTag:    attacks.AttackTagExtra,
-			ICDTag:       attacks.ICDTagYelanBreakthrough,
-			ICDGroup:     attacks.ICDGroupYelanBreakthrough,
-			StrikeType:   attacks.StrikeTypePierce,
-			Element:      attributes.Hydro,
-			Durability:   25,
-			FlatDmg:      barb[c.TalentLvlAttack()] * c.MaxHP(),
-			HitWeakPoint: weakspot == 1,
+			ActorIndex:     c.Index(),
+			Abil:           breakthroughKey,
+			AttackTag:      attacks.AttackTagExtra,
+			AdditionalTags: []attacks.AttackTag{attacks.AttackTagYelanBreakthrough},
+			ICDTag:         attacks.ICDTagYelanBreakthrough,
+			ICDGroup:       attacks.ICDGroupYelanBreakthrough,
+			StrikeType:     attacks.StrikeTypePierce,
+			Element:        attributes.Hydro,
+			Durability:     25,
+			FlatDmg:        barb[c.TalentLvlAttack()] * c.MaxHP(),
+			HitWeakPoint:   weakspot == 1,
 		}
 		c.Core.QueueAttack(
 			ai,
@@ -130,4 +134,24 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 		CanQueueAfter:   aimedHitmarks[hold],
 		State:           action.AimState,
 	}, nil
+}
+
+// Breakthrough
+// Yelan will enter a "Breakthrough" state after 4 seconds of not being affected by Breakthrough,
+// which will cause her next Charged Aimed Shot to have 80% decreased charge time,
+// and once charged, she can fire a "Breakthrough Barb" that will deal AoE Hydro DMG based on Yelan's Max HP.
+func (c *char) addBreakthrough() {
+	c.breakthrough = true
+	c.breakthroughSrc = c.Core.F
+}
+
+func (c *char) removeBreakthrough() {
+	c.breakthrough = false
+	src := c.breakthroughSrc
+	c.QueueCharTask(func() {
+		if src != c.breakthroughSrc {
+			return
+		}
+		c.addBreakthrough()
+	}, 4*60)
 }
