@@ -19,7 +19,7 @@ const (
 
 // When the field created by Spirit Blade: Chonghua's Layered Frost disappears,
 // another spirit blade will be summoned to strike nearby opponents, dealing 100% of Chonghua's Layered Frost's Skill DMG as AoE Cryo DMG.
-func (c *char) a4(delay, src int, useOldSnapshot bool, extraMult float64) {
+func (c *char) a4(delay, src int, useOldSnapshot bool, mult float64) {
 	if c.Base.Ascension < 4 {
 		return
 	}
@@ -33,7 +33,7 @@ func (c *char) a4(delay, src int, useOldSnapshot bool, extraMult float64) {
 		PoiseDMG:   100,
 		Element:    attributes.Cryo,
 		Durability: 25,
-		Mult:       skill[c.TalentLvlSkill()] * extraMult,
+		Mult:       skill[c.TalentLvlSkill()] * mult,
 	}
 	// need to snap both snapshot and skill area into the task closure
 	var snap info.Snapshot
@@ -91,29 +91,6 @@ func (c *char) enlightenedInit() {
 		return
 	}
 
-	c.Core.Events.Subscribe(event.OnEnemyHit, func(args ...any) {
-		atk := args[1].(*info.AttackEvent)
-		if atk.Info.ActorIndex != c.Index() {
-			return
-		}
-		if atk.Info.AttackTag != attacks.AttackTagNormal && atk.Info.AttackTag != attacks.AttackTagExtra {
-			return
-		}
-		if c.Core.Status.Duration(skillFieldKey) == 0 {
-			return
-		}
-		if c.StatusIsActive(enlightenedICDKey) {
-			return
-		}
-		if c.Base.Ascension < 4 {
-			return
-		}
-
-		c.AddStatus(enlightenedICDKey, enlightenedICDDur, true)
-		// Assume that other than damage, this works exactly like a4
-		c.a4(0, c.fieldSrc, false, 0.4)
-	}, "chongyun-enlightened")
-
 	m := make([]float64, attributes.EndStatType)
 	m[attributes.DmgP] = 1.0
 	c.AddAttackMod(character.AttackMod{
@@ -133,8 +110,27 @@ func (c *char) enlightenedInit() {
 		},
 	})
 
-	if c.Base.Cons >= 6 {
-		c.c6AccordCDM = make([]float64, attributes.EndStatType)
-		c.c6AccordCDM[attributes.CD] = 0.6
+	if c.Base.Ascension < 4 {
+		return
 	}
+
+	c.Core.Events.Subscribe(event.OnEnemyHit, func(args ...any) {
+		atk := args[1].(*info.AttackEvent)
+		if atk.Info.ActorIndex != c.Index() {
+			return
+		}
+		if atk.Info.AttackTag != attacks.AttackTagNormal && atk.Info.AttackTag != attacks.AttackTagExtra {
+			return
+		}
+		if c.Core.Status.Duration(skillFieldKey) == 0 {
+			return
+		}
+		if c.StatusIsActive(enlightenedICDKey) {
+			return
+		}
+
+		c.AddStatus(enlightenedICDKey, enlightenedICDDur, true)
+		// Assume that other than damage, this works exactly like a4
+		c.a4(0, c.fieldSrc, false, 0.4)
+	}, "chongyun-enlightened")
 }
