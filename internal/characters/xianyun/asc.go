@@ -138,9 +138,6 @@ func (c *char) enlightenedInit() {
 	}
 
 	c.hasAccord = c.Core.Player.HasAccord()
-	if !c.hasAccord {
-		return
-	}
 }
 
 func (c *char) grandAccordShredCB() info.AttackCBFunc {
