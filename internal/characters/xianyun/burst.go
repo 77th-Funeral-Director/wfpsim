@@ -83,14 +83,14 @@ func (c *char) burstCast() {
 			Bonus:   c.Stat(attributes.Heal),
 		})
 
-		c.AddStatus(burstKey, burstDuration+c.addBurstDuration(), false)
+		c.AddStatus(burstKey, burstDuration+c.grandAccordAddBurstDuration(), false)
 
 		c.c6()
 
 		for _, char := range c.Core.Player.Chars() {
 			// Due to the mechanism for how other characters check if they can do higher jumps
 			// The other characters need to have the buff status on themselves.
-			char.AddStatus(player.XianyunAirborneBuff, burstDuration+c.addBurstDuration(), false)
+			char.AddStatus(player.XianyunAirborneBuff, burstDuration+c.grandAccordAddBurstDuration(), false)
 		}
 
 		c.adeptalAssistStacks = 8
@@ -158,6 +158,7 @@ func (c *char) burstPlungeDoTTrigger() {
 			aoe,
 			burstDoTDelay,
 			burstDoTDelay,
+			c.grandAccordShredCB(),
 		)
 		c.adeptalAssistStacks--
 		c.Core.Log.NewEvent("Xianyun Adeptal Assistance stack consumed", glog.LogPreDamageMod, c.Core.Player.Active()).

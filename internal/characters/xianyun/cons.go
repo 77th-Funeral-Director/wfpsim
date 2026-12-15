@@ -88,6 +88,14 @@ func (c *char) c2PartyBuff() {
 		return
 	}
 
+	if c.Enlightened == character.EnlightenedNone {
+		return
+	}
+
+	if !c.hasAccord {
+		return
+	}
+
 	m := make([]float64, attributes.EndStatType)
 	m[attributes.ATKP] = 0.50
 
@@ -178,6 +186,10 @@ func (c *char) c6mod(snap *info.Snapshot) {
 
 func (c *char) c6DefShredCB() info.AttackCBFunc {
 	if c.Base.Cons < 6 {
+		return nil
+	}
+
+	if c.Enlightened == character.EnlightenedNone {
 		return nil
 	}
 

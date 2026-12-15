@@ -141,33 +141,34 @@ func (c *char) enlightenedInit() {
 	if !c.hasAccord {
 		return
 	}
+}
 
-	c.Core.Events.Subscribe(event.OnEnemyHit, func(args ...any) {
-		if !c.StatusIsActive(keys.GrandAccordKey) {
+func (c *char) grandAccordShredCB() info.AttackCBFunc {
+	return func(a info.AttackCB) {
+		if a.Target.Type() != info.TargettableEnemy {
 			return
 		}
 
-		atk := args[1].(*info.AttackEvent)
-		if atk.Info.Abil != starwickerAbilKey {
+		if c.Core.Status.Duration(keys.GrandAccordKey) == 0 {
 			return
 		}
 
-		t, ok := args[0].(*enemy.Enemy)
+		e, ok := a.Target.(*enemy.Enemy)
 		if !ok {
 			return
 		}
 
 		ele := c.Core.Player.ActiveChar().Base.Element
 
-		t.AddResistMod(info.ResistMod{
+		e.AddResistMod(info.ResistMod{
 			Base:  modifier.NewBaseWithHitlag("xianyun-grand-accord-shred", 4.5*60),
 			Ele:   ele,
 			Value: -0.4,
 		})
-	}, "xianyun-grand-accord-shred")
+	}
 }
 
-func (c *char) addBurstDuration() int {
+func (c *char) grandAccordAddBurstDuration() int {
 	if c.StatusIsActive(keys.GrandAccordKey) {
 		return 4 * 60
 	}
