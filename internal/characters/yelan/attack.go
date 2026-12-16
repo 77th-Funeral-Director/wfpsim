@@ -40,7 +40,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 		// c6 is default ICD group for some odd reason
 		ai := info.AttackInfo{
 			ActorIndex:     c.Index(),
-			Abil:           "Breakthrough Barb",
+			Abil:           breakthroughAbil,
 			AttackTag:      attacks.AttackTagExtra,
 			AdditionalTags: []attacks.AttackTag{attacks.AttackTagYelanBreakthrough},
 			ICDTag:         attacks.ICDTagExtraAttack,

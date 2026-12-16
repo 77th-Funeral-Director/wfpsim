@@ -38,8 +38,7 @@ func (c *char) c1Init() {
 			return
 		}
 
-		for _, char := range c.Core.Player.Chars() {
-			this := char
+		for _, this := range c.Core.Player.Chars() {
 			this.AddStatMod(character.StatMod{
 				Base:         modifier.NewBaseWithHitlag("yelan-c1", 15*60),
 				AffectedStat: attributes.EM,
@@ -107,7 +106,7 @@ func (c *char) c6Init() {
 	m := make([]float64, attributes.EndStatType)
 	m[attributes.CD] = 1.0
 	c.AddAttackMod(character.AttackMod{
-		Base: modifier.NewBase("Yelan-C6", -1),
+		Base: modifier.NewBase("yelan-c6", -1),
 		Amount: func(atk *info.AttackEvent, t info.Target) []float64 {
 			if !slices.Contains(atk.Info.AdditionalTags, attacks.AttackTagYelanBreakthrough) {
 				return nil

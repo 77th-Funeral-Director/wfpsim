@@ -98,7 +98,6 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		// check for breakthrough
 		if c.Core.Rand.Float64() < 0.34 {
 			c.addBreakthrough()
-			c.Core.Log.NewEvent("breakthrough state added", glog.LogCharacterEvent, c.Index())
 		}
 		// TODO: icd on this??
 		if c.StatusIsActive(burstKey) {

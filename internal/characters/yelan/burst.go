@@ -123,7 +123,7 @@ func (c *char) summonExquisiteThrow() {
 		c.c2icd = c.Core.F + 1.8*60
 
 		if c.hasC2Accord() {
-			ai.Abil = "Exqusite " + breakthroughKey + " (C2 Accord)"
+			ai.Abil = "Exqusite " + breakthroughAbil + " (C2 Accord)"
 			ai.AdditionalTags = []attacks.AttackTag{attacks.AttackTagYelanBreakthrough}
 		}
 		// TODO: frames timing on this?

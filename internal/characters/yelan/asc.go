@@ -6,7 +6,6 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/combat"
-	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/keys"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
@@ -93,7 +92,7 @@ func (c *char) enlightenedInit() {
 	m := make([]float64, attributes.EndStatType)
 	m[attributes.DmgP] = 0.6
 	c.AddAttackMod(character.AttackMod{
-		Base: modifier.NewBase("Yelan Grand Accord", -1),
+		Base: modifier.NewBase("yelan-grand-accord", -1),
 		Amount: func(atk *info.AttackEvent, t info.Target) []float64 {
 			if !slices.Contains(atk.Info.AdditionalTags, attacks.AttackTagYelanBreakthrough) {
 				return nil
@@ -116,11 +115,10 @@ func (c *char) accordOnSummonExquisiteThrow() {
 	}
 
 	c.removeBreakthrough()
-	c.Core.Log.NewEvent("breakthrough state deleted", glog.LogCharacterEvent, c.Index())
 
 	ai := info.AttackInfo{
 		ActorIndex:     c.Index(),
-		Abil:           "Exquisite " + breakthroughKey,
+		Abil:           "Exquisite " + breakthroughAbil,
 		AttackTag:      attacks.AttackTagElementalBurst,
 		AdditionalTags: []attacks.AttackTag{attacks.AttackTagYelanBreakthrough},
 		ICDTag:         attacks.ICDTagYelanBreakthrough,

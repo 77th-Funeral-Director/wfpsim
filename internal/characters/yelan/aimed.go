@@ -21,7 +21,7 @@ var aimedHitmarks = []int{15, 86}
 
 const (
 	aimedBarbHitmark = 32
-	breakthroughKey  = "Breakthrough Barb"
+	breakthroughAbil = "Breakthrough Barb"
 )
 
 func init() {
@@ -67,7 +67,7 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 
 		ai := info.AttackInfo{
 			ActorIndex:     c.Index(),
-			Abil:           breakthroughKey,
+			Abil:           breakthroughAbil,
 			AttackTag:      attacks.AttackTagExtra,
 			AdditionalTags: []attacks.AttackTag{attacks.AttackTagYelanBreakthrough},
 			ICDTag:         attacks.ICDTagYelanBreakthrough,
@@ -142,11 +142,14 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 // and once charged, she can fire a "Breakthrough Barb" that will deal AoE Hydro DMG based on Yelan's Max HP.
 func (c *char) addBreakthrough() {
 	c.breakthrough = true
-	c.breakthroughSrc = c.Core.F
+	c.Core.Log.NewEvent("breakthrough state added", glog.LogCharacterEvent, c.Index())
+	c.breakthroughSrc = -1
 }
 
 func (c *char) removeBreakthrough() {
 	c.breakthrough = false
+	c.Core.Log.NewEvent("breakthrough state deleted", glog.LogCharacterEvent, c.Index())
+	c.breakthroughSrc = c.Core.F
 	src := c.breakthroughSrc
 	c.QueueCharTask(func() {
 		if src != c.breakthroughSrc {
