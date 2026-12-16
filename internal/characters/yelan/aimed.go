@@ -63,7 +63,6 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 
 	if c.breakthrough && hold == attacks.AimParamLv1 {
 		c.removeBreakthrough()
-		c.Core.Log.NewEvent("breakthrough state deleted", glog.LogCharacterEvent, c.Index())
 
 		ai := info.AttackInfo{
 			ActorIndex:     c.Index(),
