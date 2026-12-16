@@ -15,9 +15,10 @@ type char struct {
 	burstBuff []float64
 	c2buff    []float64
 	c4count   int
+	hasAccord bool
 }
 
-func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
+func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
 	c := char{}
 	c.Character = tmpl.NewWithWrapper(s, w)
 
@@ -32,14 +33,30 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 		c.SetNumCharges(action.ActionSkill, 2)
 	}
 
+	enlightened, ok := p.Params["enlightened"]
+	if !ok {
+		// default enlightened is enabled
+		enlightened = 1
+	}
+	if enlightened != 0 {
+		c.Enlightened = character.EnlightenedYin
+	}
+
 	w.Character = &c
 
 	return nil
 }
 
 func (c *char) Init() error {
+	c.enlightenedInit()
+
 	c.skillBuff = make([]float64, attributes.EndStatType)
 	c.skillBuff[attributes.DmgP] = 0.15
+
+	if c.Base.Cons >= 2 {
+		c.skillBuff[attributes.DmgP] = 0.6
+	}
+
 	c.quillDamageMod()
 
 	c.burstBuff = make([]float64, attributes.EndStatType)

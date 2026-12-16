@@ -122,6 +122,10 @@ func (e Enlightened) Complementary(other Enlightened) bool {
 	return e|other == EnlightenedBoth
 }
 
+func (e Enlightened) IsSome() bool {
+	return e != EnlightenedNone
+}
+
 type CharWrapper struct {
 	index int
 	f     *int // current frame
