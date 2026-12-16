@@ -122,7 +122,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 			marked--
 			// queueing attack one frame later
 			// TODO: does hold have different attack size? don't think so?
-			c.Core.QueueAttack(ai, combat.NewSingleTargetHit(e.Key()), 1, 1, c.particleCB, cb)
+			c.Core.QueueAttack(ai, combat.NewSingleTargetHit(e.Key()), 1, 1, c.particleCB, cb, c.c1OnSkillHitCb)
 		}
 
 		// activate c4 if relevant
@@ -130,10 +130,16 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		// Increases all party members' Max HP by 15% for 25s for every opponent marked by Lifeline when the Lifeline explodes.
 		// A maximum increase of 60% Max HP can be attained in this manner.
 		if c.Base.Cons >= 4 && c.c4count > 0 {
+			hppMult := 0.1
+			maxHppMult := 0.4
+			if c.Enlightened == character.EnlightenedYin {
+				hppMult = 0.15
+				maxHppMult = 0.6
+			}
 			m := make([]float64, attributes.EndStatType)
-			m[attributes.HPP] = float64(c.c4count) * 0.15
-			if m[attributes.HPP] > 0.6 {
-				m[attributes.HPP] = 0.6
+			m[attributes.HPP] = float64(c.c4count) * hppMult
+			if m[attributes.HPP] > maxHppMult {
+				m[attributes.HPP] = maxHppMult
 			}
 			c.Core.Log.NewEvent("c4 activated", glog.LogCharacterEvent, c.Index()).
 				Write("enemies count", c.c4count)

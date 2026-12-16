@@ -23,6 +23,7 @@ type char struct {
 	a4buff          []float64
 	breakthrough    bool // tracks breakthrough state
 	breakthroughSrc int
+	c1OnSkillHitCb  func(a info.AttackCB)
 	c2icd           int
 	c6count         int
 	c4count         int // keep track of number of enemies tagged

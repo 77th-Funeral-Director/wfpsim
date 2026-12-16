@@ -18,23 +18,16 @@ func (c *char) c1Init() {
 	if c.Base.Cons < 1 {
 		return
 	}
+	// Assume this check is needed, like c4
+	if c.Enlightened != character.EnlightenedYin {
+		return
+	}
+
 	m := make([]float64, attributes.EndStatType)
 	m[attributes.EM] = 80
 
-	c1OnSkillHitCb := func(args ...any) {
-		_, ok := args[0].(*enemy.Enemy)
-		if !ok {
-			return
-		}
-
-		atk := args[1].(*info.AttackEvent)
-		if c.Core.Player.Active() == c.Index() {
-			return
-		}
-		if atk.Info.ActorIndex != c.Core.Player.Active() {
-			return
-		}
-		if atk.Info.AttackTag != attacks.AttackTagElementalArt && atk.Info.AttackTag != attacks.AttackTagElementalArtHold {
+	c.c1OnSkillHitCb = func(a info.AttackCB) {
+		if a.Target.Type() != info.TargettableEnemy {
 			return
 		}
 
@@ -48,7 +41,6 @@ func (c *char) c1Init() {
 			})
 		}
 	}
-	c.Core.Events.Subscribe(event.OnEnemyHit, c1OnSkillHitCb, "yelan-c1")
 }
 
 // C2:Taking All Comers
