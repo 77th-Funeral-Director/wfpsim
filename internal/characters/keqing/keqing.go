@@ -4,19 +4,19 @@ import (
 	tmpl "github.com/genshinsim/gcsim/internal/template/character"
 	"github.com/genshinsim/gcsim/pkg/core"
 	"github.com/genshinsim/gcsim/pkg/core/action"
-	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 )
 
 type char struct {
 	*tmpl.Character
-	a4buff []float64
-	c4buff []float64
-	c6buff []float64
+	hasAccord bool
+	a4buff    []float64
+	c1Buff    []float64
+	c6buff    []float64
 }
 
-func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
+func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
 	c := char{}
 	c.Character = tmpl.NewWithWrapper(s, w)
 
@@ -25,25 +25,27 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 	c.BurstCon = 3
 	c.SkillCon = 5
 
+	enlightened, ok := p.Params["enlightened"]
+	if !ok {
+		// default enlightened is enabled
+		enlightened = 1
+	}
+	if enlightened != 0 {
+		c.Enlightened = character.EnlightenedYang
+	}
+
 	w.Character = &c
 
 	return nil
 }
 
 func (c *char) Init() error {
-	c.a4buff = make([]float64, attributes.EndStatType)
-	c.a4buff[attributes.CR] = 0.15
-	c.a4buff[attributes.ER] = 0.15
+	c.enlightenedInit()
+	c.a4Init()
 
-	if c.Base.Cons >= 4 {
-		c.c4buff = make([]float64, attributes.EndStatType)
-		c.c4buff[attributes.ATKP] = 0.25
-		c.c4()
-	}
-	if c.Base.Cons >= 6 {
-		c.c6buff = make([]float64, attributes.EndStatType)
-		c.c6buff[attributes.ElectroP] = 0.06
-	}
+	c.c1Init()
+	c.c4Init()
+	c.c6Init()
 	return nil
 }
 
