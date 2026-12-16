@@ -71,7 +71,7 @@ func (c *char) accordOnBurstHitCB(a info.AttackCB) {
 
 func (c *char) thunderbrandAttack(t info.Target) {
 	ai := info.AttackInfo{
-		Abil:       "Thunderbrand",
+		Abil:       "Sublime Starslash",
 		ActorIndex: c.Index(),
 		AttackTag:  attacks.AttackTagElementalArt,
 		ICDTag:     attacks.ICDTagNone,
