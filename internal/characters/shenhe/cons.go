@@ -39,10 +39,6 @@ func (c *char) c4() float64 {
 	c.Core.Log.NewEvent("shenhe-c4 adding dmg bonus", glog.LogCharacterEvent, c.Index()).
 		Write("stacks", c.c4count).
 		Write("dmg_bonus", dmgBonus)
-	if c.c4count > 10 {
-		c.Core.Log.NewEvent("shenhe-c4 adding cr", glog.LogCharacterEvent, c.Index()).
-			Write("cr", 100)
-	}
 	c.c4count = 0
 	c.DeleteStatus(c4BuffKey)
 	return dmgBonus
