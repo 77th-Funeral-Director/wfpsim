@@ -175,7 +175,7 @@ var (
 			2.3,
 		},
 	}
-	// attack: YunlaiSwordsmanship - Plunge DMG: {9}
+	// attack: YunlaiSwordsmanship - Plunge DMG: {10}
 	collision = []float64{
 		0.63932,
 		0.69136,
@@ -193,7 +193,7 @@ var (
 		1.62061,
 		1.70982,
 	}
-	// attack: YunlaiSwordsmanship - Low/High Plunge DMG: {10}/{11}
+	// attack: YunlaiSwordsmanship - Low/High Plunge DMG: {11}/{12}
 	lowPlunge = []float64{
 		1.27838,
 		1.38243,
@@ -211,7 +211,7 @@ var (
 		3.24054,
 		3.41892,
 	}
-	// attack: YunlaiSwordsmanship - Low/High Plunge DMG: {10}/{11}
+	// attack: YunlaiSwordsmanship - Low/High Plunge DMG: {11}/{12}
 	highPlunge = []float64{
 		1.59676,
 		1.72673,
