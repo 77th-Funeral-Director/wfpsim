@@ -125,11 +125,20 @@ func (c *char) a1Init() {
 // When Hu Tao's HP is equal to or less than 50%, her Pyro DMG Bonus is increased by 33%.
 //
 // - TODO: in-game this is actually a check every 0.3s. if hp is < 50% then buff is active until the next time check takes places
-func (c *char) a4() {
+func (c *char) a4Init() {
 	if c.Base.Ascension < 4 {
 		return
 	}
 	c.a4buff = make([]float64, attributes.EndStatType)
+
+	if c.Enlightened.IsNone() {
+		c.a4NonEnlightenedInit()
+	} else {
+		c.a4EnlightenedInit()
+	}
+}
+
+func (c *char) a4NonEnlightenedInit() {
 	c.a4buff[attributes.PyroP] = 0.33
 	c.AddStatMod(character.StatMod{
 		Base:         modifier.NewBase("hutao-a4", -1),
@@ -144,10 +153,6 @@ func (c *char) a4() {
 }
 
 func (c *char) a4EnlightenedInit() {
-	if c.Base.Ascension < 4 {
-		return
-	}
-
 	c.Core.Events.Subscribe(event.OnHeal, func(args ...any) {
 		target := args[1].(int)
 

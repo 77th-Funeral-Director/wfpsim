@@ -44,6 +44,19 @@ func (c *char) c1AccordInit() {
 	})
 }
 
+func (c *char) c1OnSkill() {
+	if c.Base.Cons < 1 {
+		return
+	}
+
+	if c.Enlightened.IsNone() {
+		return
+	}
+
+	c.c1Stacks = 0
+	c.c1CaCount = 0
+}
+
 func (c *char) c1AccordOnNa() {
 	if c.Base.Cons < 1 {
 		return
@@ -79,10 +92,10 @@ func (c *char) c1AccordCaFlatDmg() float64 {
 
 	scaling := 0.30 * float64(c.c1Stacks)
 
-	if c.c1CaCount >= 4 {
+	if c.c1Stacks >= 4 {
 		scaling += 3.8
 	}
-
+	c.c1Stacks = 0
 	c.c1CaCount++
 	return scaling * c.TotalAtk()
 }
@@ -129,7 +142,7 @@ func (c *char) c2AccordInit() {
 
 		c.Core.Log.NewEvent("adding c2 flat dmg", glog.LogCharacterEvent, c.Index()).Write("amt", amt)
 		atk.Info.FlatDmg += amt
-	}, "subscription")
+	}, "hutao-c2-accord")
 }
 
 func (c *char) c2AccordNaCB(a info.AttackCB) {
@@ -148,7 +161,10 @@ func (c *char) c2AccordNaCB(a info.AttackCB) {
 	c.applyBB(a)
 }
 
-func (c *char) c6() {
+func (c *char) c6Init() {
+	if c.Base.Cons < 6 {
+		return
+	}
 	c.c6buff = make([]float64, attributes.EndStatType)
 	c.c6buff[attributes.CR] = 1
 
@@ -230,7 +246,11 @@ func (c *char) checkc6(check1HP bool) {
 // Upon defeating an enemy affected by a Blood Blossom that Hu Tao applied
 // herself, all nearby allies in the party (excluding Hu Tao herself) will have
 // their CRIT Rate increased by 12% for 15s.
-func (c *char) c4() {
+func (c *char) c4Init() {
+	if c.Base.Cons < 4 {
+		return
+	}
+
 	c.c4buff = make([]float64, attributes.EndStatType)
 	c.c4buff[attributes.CR] = 0.12
 	c.Core.Events.Subscribe(event.OnTargetDied, func(args ...any) {

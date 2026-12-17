@@ -70,6 +70,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 
 	c.SetCDWithDelay(action.ActionSkill, 960, 14)
 
+	c.c1OnSkill()
 	return action.Info{
 		Frames:          frames.NewAbilFunc(skillFrames),
 		AnimationLength: skillFrames[action.InvalidAction],

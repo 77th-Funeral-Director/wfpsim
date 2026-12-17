@@ -55,26 +55,21 @@ func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) er
 func (c *char) Init() error {
 	c.enlightenedInit()
 
-	c.onExitField()
+	c.skillInit()
 
 	c.a1Init()
-
-	c.ppbuff = make([]float64, attributes.EndStatType)
-
-	c.a4()
+	c.a4Init()
 
 	c.c1AccordInit()
-	if c.Base.Cons > 4 {
-		c.c4()
-	}
+	c.c2AccordInit()
+	c.c4Init()
+	c.c6Init()
 
-	if c.Base.Cons >= 6 {
-		c.c6()
-	}
 	return nil
 }
 
-func (c *char) onExitField() {
+func (c *char) skillInit() {
+	c.ppbuff = make([]float64, attributes.EndStatType)
 	c.Core.Events.Subscribe(event.OnCharacterSwap, func(_ ...any) {
 		if c.StatModIsActive(paramitaBuff) {
 			c.a1OnSkillEnd()
