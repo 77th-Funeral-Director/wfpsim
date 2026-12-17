@@ -58,7 +58,7 @@ func NewSet(c *core.Core, char *character.CharWrapper, count int, param map[stri
 	})
 
 	m3 := make([]float64, attributes.EndStatType)
-	for i := range []attributes.Stat{
+	for _, i := range []attributes.Stat{
 		attributes.PyroP,
 		attributes.HydroP,
 		attributes.CryoP,
