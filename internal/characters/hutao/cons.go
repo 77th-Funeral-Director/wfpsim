@@ -130,7 +130,7 @@ func (c *char) c2AccordInit() {
 			return
 		}
 
-		amt := 0.0
+		var amt float64
 		switch atk.Info.AttackTag {
 		case attacks.AttackTagNormal:
 			amt = c.MaxHP() * 0.03
