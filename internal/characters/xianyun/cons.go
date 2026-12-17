@@ -6,13 +6,16 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
+	"github.com/genshinsim/gcsim/pkg/enemy"
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
 
 const (
-	c2Key = "xianyun-c2"
-	c4Icd = "xianyun-c4-icd"
-	c6Key = "xianyun-c6"
+	c1EnhanceA1ICDKey = "xianyun-c1-enhance-a1-icd"
+	c2Key             = "xianyun-c2"
+	c2PartyKey        = "xianyun-c2-enlightened"
+	c4Icd             = "xianyun-c4-icd"
+	c6Key             = "xianyun-c6"
 )
 
 const (
@@ -32,6 +35,26 @@ func (c *char) c1() {
 		return
 	}
 	c.SetNumCharges(action.ActionSkill, 2)
+}
+
+func (c *char) c1EnhanceA1CB() info.AttackCBFunc {
+	if c.Base.Cons < 1 {
+		return nil
+	}
+
+	if c.Base.Ascension < 1 {
+		return nil
+	}
+
+	if c.Enlightened == character.EnlightenedNone {
+		return nil
+	}
+
+	if c.StatusIsActive(c1EnhanceA1ICDKey) {
+		return nil
+	}
+	c.AddStatus(c1EnhanceA1ICDKey, 0.5*60, true)
+	return c.a1cb()
 }
 
 func (c *char) c2() {
@@ -60,6 +83,39 @@ func (c *char) c2buff() {
 	})
 }
 
+func (c *char) c2PartyBuff() {
+	if c.Base.Cons < 2 {
+		return
+	}
+
+	if c.Enlightened == character.EnlightenedNone {
+		return
+	}
+
+	if !c.hasAccord {
+		return
+	}
+
+	m := make([]float64, attributes.EndStatType)
+	m[attributes.ATKP] = 0.50
+
+	for _, char := range c.Core.Player.Chars() {
+		if c.Index() == char.Index() {
+			continue
+		}
+		if c.Enlightened == character.EnlightenedNone {
+			continue
+		}
+		char.AddStatMod(character.StatMod{
+			Base:         modifier.NewBaseWithHitlag(c2PartyKey, c2Dur),
+			AffectedStat: attributes.ATKP,
+			Amount: func() []float64 {
+				return m
+			},
+		})
+	}
+}
+
 func (c *char) c4cb() func(a info.AttackCB) {
 	if c.Base.Cons < 4 {
 		return nil
@@ -86,6 +142,29 @@ func (c *char) c4cb() func(a info.AttackCB) {
 	}
 }
 
+func (c *char) c4AddAdeptalAssistanceStacks() func(a info.AttackCB) {
+	if c.Base.Cons < 4 {
+		return nil
+	}
+
+	if c.Enlightened == character.EnlightenedNone {
+		return nil
+	}
+
+	return func(a info.AttackCB) {
+		if a.Target.Type() != info.TargettableEnemy {
+			return
+		}
+
+		if c.c4AdeptalAssistStacks == 0 {
+			return
+		}
+
+		c.adeptalAssistStacks++
+		c.c4AdeptalAssistStacks--
+	}
+}
+
 func (c *char) c6() {
 	if c.Base.Cons < 6 {
 		return
@@ -103,4 +182,34 @@ func (c *char) c6mod(snap *info.Snapshot) {
 	c.Core.Log.NewEvent("c6 adding crit DMG", glog.LogCharacterEvent, c.Index()).
 		Write("old", old).
 		Write("new", snap.Stats[attributes.CD])
+}
+
+func (c *char) c6DefShredCB() info.AttackCBFunc {
+	if c.Base.Cons < 6 {
+		return nil
+	}
+
+	if c.Enlightened == character.EnlightenedNone {
+		return nil
+	}
+
+	if !c.hasAccord {
+		return nil
+	}
+
+	return func(a info.AttackCB) {
+		if a.Target.Type() != info.TargettableEnemy {
+			return
+		}
+
+		e, ok := a.Target.(*enemy.Enemy)
+		if !ok {
+			return
+		}
+
+		e.AddDefMod(info.DefMod{
+			Base:  modifier.NewBaseWithHitlag("xianyun-c6-def-shred", 16*60),
+			Value: -0.3,
+		})
+	}
 }

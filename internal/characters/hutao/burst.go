@@ -91,4 +91,6 @@ func (c *char) burstHealCB(atk info.AttackCB) {
 	}
 	c.burstHealCount++
 	c.Core.Player.Heal(c.burstHealAmount)
+	// check to see if we need to heal more at the end of this frame
+	c.Core.Tasks.Add(c.accordBurstHeal, 0)
 }

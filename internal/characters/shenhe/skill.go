@@ -71,6 +71,11 @@ func (c *char) skillPress() action.Info {
 
 	c.Core.Tasks.Add(func() {
 		snap := c.Snapshot(&ai)
+		if c.c4count > 10 {
+			snap.Stats[attributes.CR] += 1
+			c.Core.Log.NewEvent("shenhe-c4 adding cr", glog.LogCharacterEvent, c.Index()).
+				Write("cr", 1)
+		}
 		snap.Stats[attributes.DmgP] += c.c4()
 		c.Core.QueueAttackWithSnap(
 			ai,
@@ -87,11 +92,15 @@ func (c *char) skillPress() action.Info {
 	}, skillPressHitmark)
 
 	c.Core.Tasks.Add(func() {
+		m1 := 5
+		if c.Base.Cons >= 1 {
+			m1 += 2
+		}
 		for _, other := range c.Core.Player.Chars() {
 			other.AddStatus(quillKey, 10*60, true) // 10 sec duration
-			other.SetTag(quillKey, 5)              // 5 quill on press
+			other.SetTag(quillKey, m1)             // 5 quill on press
 		}
-		c.a4PressBuff()
+		c.a4(false)
 	}, skillPressCDStart+1)
 
 	c.SetCDWithDelay(action.ActionSkill, 10*60, skillPressCDStart)
@@ -144,11 +153,15 @@ func (c *char) skillHold() action.Info {
 	}, skillHoldHitmark)
 
 	c.Core.Tasks.Add(func() {
+		m2 := 7
+		if c.Base.Cons >= 1 {
+			m2 += 3
+		}
 		for _, other := range c.Core.Player.Chars() {
 			other.AddStatus(quillKey, 15*60, true) // 15 sec duration
-			other.SetTag(quillKey, 7)              // 7 quill on hold
+			other.SetTag(quillKey, m2)             // 7 quill on hold
 		}
-		c.a4HoldBuff()
+		c.a4(true)
 	}, skillHoldCDStart+1)
 
 	c.SetCDWithDelay(action.ActionSkill, 15*60, skillHoldCDStart+1)
@@ -177,7 +190,10 @@ func (c *char) quillDamageMod() {
 	c.Core.Events.Subscribe(event.OnEnemyHit, func(args ...any) {
 		atk := args[1].(*info.AttackEvent)
 		consumeStack := true
-		if atk.Info.Element != attributes.Cryo {
+		if atk.Info.Element != attributes.Cryo && atk.Info.Element != attributes.Hydro {
+			return
+		}
+		if !c.hasAccord && atk.Info.Element == attributes.Hydro {
 			return
 		}
 

@@ -11,8 +11,8 @@ talents:
       - attack(4-Hit DMG)
 
   - skill: skill(Skill DMG)
-  - skillProtect: skill(Will to Protect DMG)
-  - skillPurge: skill(Will to Purge DMG)
+  - skillProtect: skill(Will to Protect Stellar-Conduct DMG)
+  - skillPurge: skill(Will to Purge Stellar-Conduct DMG)
   - skillCoord: skill(Storm Anchor Coordinated Attack DMG)
   - skillShieldAtk: skill(Shield DMG Absorption) # {} ATK+{}
   - skillShieldFlat: skill(Shield DMG Absorption|1) # {} ATK+{}

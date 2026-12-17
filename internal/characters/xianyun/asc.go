@@ -6,7 +6,9 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
+	"github.com/genshinsim/gcsim/pkg/core/keys"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
+	"github.com/genshinsim/gcsim/pkg/enemy"
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
 
@@ -128,4 +130,45 @@ func (c *char) a4() {
 		ae.Info.FlatDmg += amt
 		c.AddStatus(a4ICDKey, 0.4*60, true)
 	}, "xianyun-starwicker-hook")
+}
+
+func (c *char) enlightenedInit() {
+	if c.Enlightened != character.EnlightenedYang {
+		return
+	}
+
+	c.hasAccord = c.Core.Player.HasAccord()
+}
+
+func (c *char) grandAccordShredCB() info.AttackCBFunc {
+	return func(a info.AttackCB) {
+		if a.Target.Type() != info.TargettableEnemy {
+			return
+		}
+
+		if c.Core.Status.Duration(keys.GrandAccordKey) == 0 {
+			return
+		}
+
+		e, ok := a.Target.(*enemy.Enemy)
+		if !ok {
+			return
+		}
+
+		ele := c.Core.Player.ActiveChar().Base.Element
+
+		e.AddResistMod(info.ResistMod{
+			Base:  modifier.NewBaseWithHitlag("xianyun-grand-accord-shred", 4.5*60),
+			Ele:   ele,
+			Value: -0.4,
+		})
+	}
+}
+
+func (c *char) grandAccordAddBurstDuration() int {
+	if c.StatusIsActive(keys.GrandAccordKey) {
+		return 4 * 60
+	}
+
+	return 0
 }

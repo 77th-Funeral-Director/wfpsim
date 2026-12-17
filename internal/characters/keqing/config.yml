@@ -5,6 +5,17 @@ name: keqing
 shortcuts:
   - keq
 
+override:
+  icd_group:
+    KeqingBrand:
+      name: Keqing_Mark_Explode
+
+combat:
+  icd_tags:
+    - KeqingBrand
+  icd_groups:
+    - KeqingBrand
+
 talents:
   - attack:
       - attack(1-Hit DMG)
@@ -62,21 +73,21 @@ abilities:
         shape: Box
         center: Player
         box: [1.5, 2.2]
-        hitlag: {time: 0.03, scale: 0.01, defense_halt: true}
+        hitlag: { time: 0.03, scale: 0.01, defense_halt: true }
 
       - name: N2
         shape: Circle
         center: Player
         offset: [0, 0.5]
         radius: 1.5
-        hitlag: {time: 0.03, scale: 0.01, defense_halt: true}
+        hitlag: { time: 0.03, scale: 0.01, defense_halt: true }
 
       - name: N3
         shape: Circle
         center: Player
         offset: [0, 1]
         radius: 1.8
-        hitlag: {time: 0.06, scale: 0.01, defense_halt: true}
+        hitlag: { time: 0.06, scale: 0.01, defense_halt: true }
 
       - name: N4-1
         shape: Circle
@@ -89,7 +100,7 @@ abilities:
         center: Player
         offset: [0, 0.6]
         radius: 1.5
-        hitlag: {time: 0.03, scale: 0.01, defense_halt: true}
+        hitlag: { time: 0.03, scale: 0.01, defense_halt: true }
 
       - name: N5-Target
         shape: Circle
@@ -153,7 +164,7 @@ abilities:
         center: Player
         offset: [0, 1]
         radius: 3
-        hitlag: {time: 0.09, scale: 0.01}
+        hitlag: { time: 0.09, scale: 0.01 }
 
       - name: E-ThunderclapSlash-1
         shape: Circle

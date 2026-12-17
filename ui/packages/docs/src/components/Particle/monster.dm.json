@@ -687,6 +687,34 @@
       "hp_percent": 0
     }
   ],
+  "blightmawglutton": [
+    {
+      "drop_id": 22010015,
+      "hp_percent": 0.66
+    },
+    {
+      "drop_id": 22010015,
+      "hp_percent": 0.33
+    },
+    {
+      "drop_id": 22010015,
+      "hp_percent": 0
+    }
+  ],
+  "blightmawravager": [
+    {
+      "drop_id": 22010025,
+      "hp_percent": 0.66
+    },
+    {
+      "drop_id": 22010025,
+      "hp_percent": 0.33
+    },
+    {
+      "drop_id": 22010025,
+      "hp_percent": 0
+    }
+  ],
   "bolteaterbathysmalvishap": [
     {
       "drop_id": 22010014,

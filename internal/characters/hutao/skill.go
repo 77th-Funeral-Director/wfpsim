@@ -47,7 +47,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 	})
 	// TODO: this applies a1 at the end of paramita without checking for "pp extend" (if that's real)
 	c.applyA1 = true
-	c.QueueCharTask(c.a1, 540+skillStart)
+	c.QueueCharTask(c.a1OnSkillEnd, 540+skillStart)
 
 	// remove some hp
 	c.Core.Player.Drain(info.DrainInfo{
@@ -70,6 +70,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 
 	c.SetCDWithDelay(action.ActionSkill, 960, 14)
 
+	c.c1OnSkill()
 	return action.Info{
 		Frames:          frames.NewAbilFunc(skillFrames),
 		AnimationLength: skillFrames[action.InvalidAction],

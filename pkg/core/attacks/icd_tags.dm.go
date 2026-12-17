@@ -51,6 +51,7 @@ const (
 	ICDTagIfaSedationMark
 	ICDTagIfaSkill
 	ICDTagJahodaCons
+	ICDTagKeqingBrand
 	ICDTagKinichLoopShot
 	ICDTagKinichScalespikerCannon
 	ICDTagKleeFireDamage

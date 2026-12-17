@@ -62,6 +62,9 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 			HitlagHaltFrames:   attackHitlagHaltFrame[c.NormalCounter][i] * 60,
 			CanBeDefenseHalted: attackDefHalt[c.NormalCounter][i],
 		}
+
+		ai.Mult *= 1 + c.grandAccordNaCaMult()
+
 		ap := combat.NewCircleHit(
 			c.Core.Combat.Player(),
 			centerTarget,

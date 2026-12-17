@@ -22,6 +22,7 @@ const (
 	AttackTagVarkaSpecial
 	AttackTagSandroneBeam
 	AttackTagValeriySpecial
+	AttackTagYelanBreakthrough
 
 	AttackTagNoneStat // ignore attacker stats delim
 

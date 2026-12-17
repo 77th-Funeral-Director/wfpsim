@@ -10,10 +10,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
-var (
-	burstFrames []int
-	burstTravel = 20
-)
+var burstFrames []int
 
 // initial hit
 const (
@@ -47,7 +44,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 
 	travel, ok := p["travel"]
 	if ok {
-		burstTravel = travel
+		c.burstTravel = travel
 	}
 
 	// apply hydro every 3rd hit
@@ -90,6 +87,7 @@ func (c *char) burstWaveWrapper() {
 }
 
 func (c *char) summonExquisiteThrow() {
+	c.accordOnSummonExquisiteThrow()
 	hp := c.MaxHP()
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
@@ -114,7 +112,7 @@ func (c *char) summonExquisiteThrow() {
 				nil,
 				0.5,
 			),
-			burstTravel+i*6,
+			c.burstTravel+i*6,
 		)
 	}
 	if c.Base.Cons >= 2 && c.c2icd <= c.Core.F {
@@ -123,6 +121,11 @@ func (c *char) summonExquisiteThrow() {
 		ai.ICDGroup = attacks.ICDGroupDefault
 		ai.FlatDmg = 14.0 / 100 * hp
 		c.c2icd = c.Core.F + 1.8*60
+
+		if c.hasC2Accord() {
+			ai.Abil = "Exqusite " + breakthroughAbil + " (C2 Accord)"
+			ai.AdditionalTags = []attacks.AttackTag{attacks.AttackTagYelanBreakthrough}
+		}
 		// TODO: frames timing on this?
 		c.Core.QueueAttack(
 			ai,

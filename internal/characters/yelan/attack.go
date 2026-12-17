@@ -39,14 +39,15 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 	if c.Base.Cons >= 6 && c.Core.Status.Duration(c6Status) > 0 {
 		// c6 is default ICD group for some odd reason
 		ai := info.AttackInfo{
-			ActorIndex: c.Index(),
-			Abil:       "Breakthrough Barb",
-			AttackTag:  attacks.AttackTagExtra,
-			ICDTag:     attacks.ICDTagExtraAttack,
-			ICDGroup:   attacks.ICDGroupDefault,
-			StrikeType: attacks.StrikeTypePierce,
-			Element:    attributes.Hydro,
-			Durability: 25,
+			ActorIndex:     c.Index(),
+			Abil:           breakthroughAbil,
+			AttackTag:      attacks.AttackTagExtra,
+			AdditionalTags: []attacks.AttackTag{attacks.AttackTagYelanBreakthrough},
+			ICDTag:         attacks.ICDTagExtraAttack,
+			ICDGroup:       attacks.ICDGroupDefault,
+			StrikeType:     attacks.StrikeTypePierce,
+			Element:        attributes.Hydro,
+			Durability:     25,
 		}
 		ai.FlatDmg = barb[c.TalentLvlAttack()] * c.MaxHP() * 1.56
 

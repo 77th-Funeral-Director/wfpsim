@@ -188,6 +188,18 @@ var ArtifactMap = map[keys.Set]*model.ArtifactData{
 			Circlet: "UI_RelicIcon_15020_3",
 		},
 	},
+	keys.EmpyreanSojourn: {
+		SetId:     15050,
+		TextMapId: 3387336963,
+		Key:       "empyreansojourn",
+		ImageNames: &model.ArtifactImageData{
+			Flower:  "UI_RelicIcon_15050_4",
+			Plume:   "UI_RelicIcon_15050_2",
+			Sands:   "UI_RelicIcon_15050_5",
+			Goblet:  "UI_RelicIcon_15050_1",
+			Circlet: "UI_RelicIcon_15050_3",
+		},
+	},
 	keys.EpochalAdvent: {
 		SetId:     15049,
 		TextMapId: 4241106419,
