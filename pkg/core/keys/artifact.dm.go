@@ -58,6 +58,7 @@ const (
 	DisenchantmentInDeepShadow                    // disenchantmentindeepshadow
 	EchoesOfAnOffering                            // echoesofanoffering
 	EmblemOfSeveredFate                           // emblemofseveredfate
+	EmpyreanSojourn                               // empyreansojourn
 	EpochalAdvent                                 // epochaladvent
 	FinaleOfTheDeepGalleries                      // finaleofthedeepgalleries
 	FlowerOfParadiseLost                          // flowerofparadiselost
@@ -119,6 +120,7 @@ var _SetNames = [...]string{
 	"disenchantmentindeepshadow",
 	"echoesofanoffering",
 	"emblemofseveredfate",
+	"empyreansojourn",
 	"epochaladvent",
 	"finaleofthedeepgalleries",
 	"flowerofparadiselost",
@@ -180,6 +182,7 @@ var _SetValues = [...]Set{
 	DisenchantmentInDeepShadow,
 	EchoesOfAnOffering,
 	EmblemOfSeveredFate,
+	EmpyreanSojourn,
 	EpochalAdvent,
 	FinaleOfTheDeepGalleries,
 	FlowerOfParadiseLost,
