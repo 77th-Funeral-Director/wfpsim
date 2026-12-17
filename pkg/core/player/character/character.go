@@ -126,6 +126,10 @@ func (e Enlightened) IsSome() bool {
 	return e != EnlightenedNone
 }
 
+func (e Enlightened) IsNone() bool {
+	return e == EnlightenedNone
+}
+
 type CharWrapper struct {
 	index int
 	f     *int // current frame

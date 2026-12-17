@@ -58,12 +58,14 @@ func (c *char) skillFirst() action.Info {
 		Durability: 25,
 		Mult:       skill[c.TalentLvlSkill()],
 	}
+	ai.Mult *= 1 + c.grandAccordEQMult()
 
 	c.Core.QueueAttack(
 		ai,
 		combat.NewCircleHit(c.Core.Combat.Player(), c.Core.Combat.PrimaryTarget(), nil, 1.6),
 		skillHitmark,
 		skillHitmark,
+		c.accordOnInitalSkillHitCB,
 	)
 
 	if c.Base.Cons >= 6 {
@@ -97,6 +99,7 @@ func (c *char) skillRecast() action.Info {
 			Durability: 25,
 			Mult:       .5,
 		}
+		ai.Mult *= 1 + c.grandAccordEQMult()
 		// 2 dmg instances at start and end
 		c.Core.QueueAttack(
 			ai,
@@ -125,6 +128,7 @@ func (c *char) skillRecast() action.Info {
 		HitlagHaltFrames: 0.09 * 60,
 		HitlagFactor:     0.01,
 	}
+	ai.Mult *= 1 + c.grandAccordEQMult()
 
 	c.Core.QueueAttack(
 		ai,

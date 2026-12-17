@@ -38,19 +38,29 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 		Durability: 25,
 	}
 	c2CB := c.makeC2CB()
+
+	c.QueueCharTask(func() {
+		c.accordOnCharge()
+	}, chargeHitmarks[0])
+
 	for i, mult := range charge {
-		ai.Mult = mult[c.TalentLvlAttack()]
-		ai.Abil = fmt.Sprintf("Charge %v", i)
-		c.Core.QueueAttack(
-			ai,
-			combat.NewCircleHitOnTarget(
-				c.Core.Combat.Player(),
-				info.Point{Y: chargeOffsets[i]},
-				chargeRadius[i],
-			),
-			chargeHitmarks[i],
-			chargeHitmarks[i],
-			c2CB,
+		c.QueueCharTask(
+			func() {
+				ai.Mult = mult[c.TalentLvlAttack()]
+				ai.Mult *= 1 + c.grandAccordNaCaMult()
+				ai.Abil = fmt.Sprintf("Charge %v", i)
+				c.Core.QueueAttack(
+					ai,
+					combat.NewCircleHitOnTarget(
+						c.Core.Combat.Player(),
+						info.Point{Y: chargeOffsets[i]},
+						chargeRadius[i],
+					),
+					0,
+					0,
+					c2CB,
+				)
+			}, chargeHitmarks[i],
 		)
 	}
 
@@ -70,6 +80,7 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 			Durability: 50,
 			Mult:       skillCA[c.TalentLvlSkill()],
 		}
+		ai.Mult *= 1 + c.grandAccordEQMult()
 		for i := range 2 {
 			c.Core.QueueAttack(
 				ai,
