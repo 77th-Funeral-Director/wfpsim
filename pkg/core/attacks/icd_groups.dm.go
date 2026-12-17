@@ -45,6 +45,7 @@ const (
 	ICDGroupIfaSkillHit
 	ICDGroupJahodaBurst
 	ICDGroupJahodaCons
+	ICDGroupKeqingBrand
 	ICDGroupKinichLoopShot
 	ICDGroupKinichScalespikerCannon
 	ICDGroupLanyanRingAttack
@@ -118,6 +119,7 @@ var ICDGroupResetTimer = []int{
 	ICDGroupIfaSkillHit:               720,  // 12s
 	ICDGroupJahodaBurst:               900,  // 15s
 	ICDGroupJahodaCons:                900,  // 15s
+	ICDGroupKeqingBrand:               150,  // 2.5s
 	ICDGroupKinichLoopShot:            120,  // 2s
 	ICDGroupKinichScalespikerCannon:   72,   // 1.2s
 	ICDGroupLanyanRingAttack:          150,  // 2.5s
@@ -191,6 +193,7 @@ var ICDGroupEleApplicationSequence = [][]float64{
 	ICDGroupIfaSkillHit:               {1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0},
 	ICDGroupJahodaBurst:               {1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
 	ICDGroupJahodaCons:                {1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0},
+	ICDGroupKeqingBrand:               {1.0, 0.0, 0.0, 1.0, 0.0, 0.0},
 	ICDGroupKinichLoopShot:            {1.0, 0.0, 0.0, 0.0},
 	ICDGroupKinichScalespikerCannon:   {1.0, 0.0, 0.0, 0.0},
 	ICDGroupLanyanRingAttack:          {1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0},
@@ -264,6 +267,7 @@ var ICDGroupDamageSequence = [][]float64{
 	ICDGroupIfaSkillHit:               {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupJahodaBurst:               {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupJahodaCons:                {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
+	ICDGroupKeqingBrand:               {1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupKinichLoopShot:            {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupKinichScalespikerCannon:   {1.0, 1.0, 1.0, 1.0},
 	ICDGroupLanyanRingAttack:          {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
