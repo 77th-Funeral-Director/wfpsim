@@ -157,7 +157,9 @@ func (c *char) ppAttack() action.Info {
 			)
 		}
 		c.QueueCharTask(func() {
-			c.Core.QueueAttack(ai, ap, 0, 0, c.particleCB)
+			ai.Mult *= (1 + c.accordPPNaMult())
+			c.Core.QueueAttack(ai, ap, 0, 0, c.particleCB, c.c2AccordNaCB)
+			c.c1AccordOnNa()
 		}, ppAttackHitmarks[c.NormalCounter][i])
 	}
 

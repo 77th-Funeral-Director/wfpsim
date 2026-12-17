@@ -93,7 +93,10 @@ func (c *char) ppChargeAttack() action.Info {
 		HitlagFactor:       0.01,
 		CanBeDefenseHalted: true,
 		IsDeployable:       true,
+		FlatDmg:            c.c1AccordCaFlatDmg(),
 	}
+	ai.Mult *= (1 + c.accordPPCaMult())
+
 	c.Core.QueueAttack(
 		ai,
 		combat.NewCircleHit(
