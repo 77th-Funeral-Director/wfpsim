@@ -1880,6 +1880,69 @@ var MonsterMap = map[int]*model.MonsterData{
 			},
 		},
 	},
+	22160101: {
+		Id:  22160101,
+		Key: "blightmawglutton",
+		BaseStats: &model.MonsterStatsData{
+			BaseHp:  76.0704,
+			HpCurve: model.GrowCurveType_GROW_CURVE_HP_2,
+			Resist: &model.MonsterResistData{
+				FireResist:     0.1,
+				GrassResist:    0.1,
+				WaterResist:    0.1,
+				ElectricResist: 0.1,
+				WindResist:     0.3,
+				IceResist:      0.1,
+				RockResist:     0.1,
+				PhysicalResist: 0.1,
+			},
+			HpDrop: []*model.MonsterHPDrop{
+				{
+					DropId:    22010015,
+					HpPercent: 0.66,
+				},
+				{
+					DropId:    22010015,
+					HpPercent: 0.33,
+				},
+				{
+					DropId: 22010015,
+				},
+			},
+		},
+	},
+	22170101: {
+		Id:  22170101,
+		Key: "blightmawravager",
+		BaseStats: &model.MonsterStatsData{
+			BaseHp:  304.2816,
+			HpCurve: model.GrowCurveType_GROW_CURVE_HP_2,
+			Resist: &model.MonsterResistData{
+				FireResist:     0.1,
+				GrassResist:    0.1,
+				WaterResist:    0.1,
+				ElectricResist: 0.1,
+				WindResist:     0.7,
+				IceResist:      0.1,
+				RockResist:     0.1,
+				PhysicalResist: 0.1,
+			},
+			FreezeResist: 1.0,
+			HpDrop: []*model.MonsterHPDrop{
+				{
+					DropId:    22010025,
+					HpPercent: 0.66,
+				},
+				{
+					DropId:    22010025,
+					HpPercent: 0.33,
+				},
+				{
+					DropId: 22010025,
+				},
+			},
+		},
+	},
 	26153101: {
 		Id:  26153101,
 		Key: "blubberbeast",
@@ -7607,6 +7670,25 @@ var MonsterMap = map[int]*model.MonsterData{
 					DropId: 22010040,
 				},
 			},
+		},
+	},
+	29170101: {
+		Id:  29170101,
+		Key: "matrixofeternallytranscendentalgorithms",
+		BaseStats: &model.MonsterStatsData{
+			BaseHp:  2852.64,
+			HpCurve: model.GrowCurveType_GROW_CURVE_HP_2,
+			Resist: &model.MonsterResistData{
+				FireResist:     0.1,
+				GrassResist:    0.1,
+				WaterResist:    0.1,
+				ElectricResist: 0.1,
+				WindResist:     0.1,
+				IceResist:      0.1,
+				RockResist:     0.1,
+				PhysicalResist: 0.1,
+			},
+			FreezeResist: 1.0,
 		},
 	},
 	25050201: {

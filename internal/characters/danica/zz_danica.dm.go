@@ -118,7 +118,7 @@ var (
 		0.96192,
 		1.01536,
 	}
-	// skill: ScouringAnchor - Will to Protect DMG: {1}
+	// skill: ScouringAnchor - Will to Protect Stellar-Conduct DMG: {1}
 	skillProtect = []float64{
 		0.6784,
 		0.72928,
@@ -136,7 +136,7 @@ var (
 		1.5264,
 		1.6112,
 	}
-	// skill: ScouringAnchor - Will to Purge DMG: {2}
+	// skill: ScouringAnchor - Will to Purge Stellar-Conduct DMG: {2}
 	skillPurge = []float64{
 		0.79808,
 		0.85794,
