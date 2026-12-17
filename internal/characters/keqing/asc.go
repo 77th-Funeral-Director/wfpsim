@@ -54,7 +54,7 @@ func (c *char) accordOnCharge() {
 		return
 	}
 
-	ap := combat.NewCircleHit(c.Core.Combat.Player(), nil, nil, 5)
+	ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 2.5)
 	for _, e := range c.Core.Combat.EnemiesWithinArea(ap, nil) {
 		if !e.StatusIsActive(thunderbrandKey) {
 			continue
