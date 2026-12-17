@@ -58,7 +58,7 @@ func (c *char) ActionReady(a action.Action, p map[string]int) (bool, action.Fail
 }
 
 func (c *char) ActionStam(a action.Action, p map[string]int) float64 {
-	if a == action.ActionCharge {
+	if a == action.ActionCharge && c.Enlightened.IsNone() {
 		return 25
 	}
 	return c.Character.ActionStam(a, p)

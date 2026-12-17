@@ -45,6 +45,26 @@ func (c *char) applyThunderbrand(e *enemy.Enemy) {
 	c.c1OnThunderbrandApply()
 }
 
+func (c *char) accordOnCharge() {
+	if !c.hasAccord {
+		return
+	}
+
+	if c.Enlightened.IsNone() {
+		return
+	}
+
+	ap := combat.NewCircleHit(c.Core.Combat.Player(), nil, nil, 5)
+	for _, e := range c.Core.Combat.EnemiesWithinArea(ap, nil) {
+		if !e.StatusIsActive(thunderbrandKey) {
+			continue
+		}
+		e.DeleteStatus(thunderbrandKey)
+		c.thunderbrandAttack(e)
+		break
+	}
+}
+
 func (c *char) accordOnBurstHitCB(a info.AttackCB) {
 	if !c.hasAccord {
 		return
@@ -81,6 +101,7 @@ func (c *char) thunderbrandAttack(t info.Target) {
 		Durability: 25,
 		Mult:       2.8,
 	}
+	ai.Mult *= 1 + c.grandAccordEQMult()
 	ap := combat.NewCircleHit(c.Core.Combat.Player(), t, nil, 5)
 
 	c.Core.QueueAttack(ai, ap, 10, 10)
