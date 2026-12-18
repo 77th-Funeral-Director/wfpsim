@@ -163,14 +163,16 @@ func (c *char) LowPlungeAttack(p map[string]int) (action.Info, error) {
 		PoiseDMG:   lowPlungePoiseDMG,
 		Element:    attributes.Physical,
 		Durability: 25,
-		Mult:       lowPlunge[c.TalentLvlAttack()],
+		Mult:       lowPlunge[c.TalentLvlAttack()] * (1 + c.accordPlungeMult),
 	}
 	c.Core.QueueAttack(
 		ai,
 		combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, lowPlungeRadius),
 		lowPlungeHitmark,
 		lowPlungeHitmark,
+		c.makeFeatheredFightCb(),
 		c.c6cb(),
+		c.makeA1Cb(),
 	)
 
 	return a, nil
@@ -246,14 +248,16 @@ func (c *char) HighPlungeAttack(p map[string]int) (action.Info, error) {
 		PoiseDMG:   highPlungePoiseDMG,
 		Element:    attributes.Physical,
 		Durability: 25,
-		Mult:       highPlunge[c.TalentLvlAttack()],
+		Mult:       highPlunge[c.TalentLvlAttack()] * (1 + c.accordPlungeMult),
 	}
 	c.Core.QueueAttack(
 		ai,
 		combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, highPlungeRadius),
 		highPlungeHitmark,
 		highPlungeHitmark,
+		c.makeFeatheredFightCb(),
 		c.c6cb(),
+		c.makeA1Cb(),
 	)
 
 	return a, nil
@@ -273,5 +277,5 @@ func (c *char) plungeCollision(delay int) {
 		Durability: 0,
 		Mult:       plunge[c.TalentLvlAttack()],
 	}
-	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 1), delay, delay)
+	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 1), delay, delay, c.makeA1Cb())
 }
