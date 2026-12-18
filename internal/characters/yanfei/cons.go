@@ -61,7 +61,7 @@ func (c *char) hasC6Enlightened() bool {
 	if c.Base.Cons < 6 {
 		return false
 	}
-	if c.Enlightened != character.EnlightenedYang {
+	if c.Enlightened.isNone() {
 		return false
 	}
 	return true
