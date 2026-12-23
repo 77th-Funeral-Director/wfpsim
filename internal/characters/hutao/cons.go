@@ -70,7 +70,7 @@ func (c *char) c1AccordOnNa() {
 		return
 	}
 
-	if c.c1CaCount > 3 {
+	if c.c1CaCount >= 3 {
 		return
 	}
 
