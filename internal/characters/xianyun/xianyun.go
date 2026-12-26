@@ -52,6 +52,8 @@ func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) er
 }
 
 func (c *char) Init() error {
+	c.enlightenedInit()
+
 	c.a1Buffer = make([]int, len(c.Core.Player.Chars()))
 	c.a1()
 	c.a4()
@@ -60,7 +62,6 @@ func (c *char) Init() error {
 	c.c2()
 
 	c.burstPlungeDoTTrigger()
-	c.enlightenedInit()
 	return nil
 }
 

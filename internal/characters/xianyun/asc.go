@@ -133,7 +133,7 @@ func (c *char) a4() {
 }
 
 func (c *char) enlightenedInit() {
-	if c.Enlightened != character.EnlightenedYang {
+	if c.Enlightened.IsNone() {
 		return
 	}
 
