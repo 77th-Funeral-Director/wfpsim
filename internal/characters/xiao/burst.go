@@ -23,6 +23,8 @@ func init() {
 
 // Sets Xiao's burst damage state
 func (c *char) Burst(p map[string]int) (action.Info, error) {
+	c.addFeatheredFightStack("Burst")
+
 	var hpICD int
 	hpICD = 0
 
