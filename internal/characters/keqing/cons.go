@@ -19,7 +19,7 @@ func (c *char) c1Init() {
 	}
 
 	c.c1Buff = make([]float64, attributes.EndStatType)
-	c.c1Buff[attributes.ElectroP] = 0.15
+	c.c1Buff[attributes.ElectroP] = 0.30
 }
 
 func (c *char) c1OnThunderbrandApply() {
@@ -179,7 +179,7 @@ func (c *char) c6Init() {
 	if c.Enlightened.IsNone() {
 		return
 	}
-	c.c6buff[attributes.CD] = 0.06
+	c.c6buff[attributes.CD] = 0.12
 }
 
 func (c *char) c6(src string) {

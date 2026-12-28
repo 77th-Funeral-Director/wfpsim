@@ -118,7 +118,7 @@ func (c *char) grandAccordNaCaMult() float64 {
 		return 0
 	}
 
-	return 0.15
+	return 0.50
 }
 
 func (c *char) grandAccordEQMult() float64 {
