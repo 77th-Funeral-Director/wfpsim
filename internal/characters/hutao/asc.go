@@ -45,7 +45,7 @@ func (c *char) accordPPNaMult() float64 {
 	if !c.StatusIsActive(paramitaBuff) {
 		return 0
 	}
-	return 0.75
+	return 0.5
 }
 
 func (c *char) accordPPCaMult() float64 {
@@ -58,7 +58,7 @@ func (c *char) accordPPCaMult() float64 {
 	if !c.StatusIsActive(paramitaBuff) {
 		return 0
 	}
-	return 0.1
+	return 0.05
 }
 
 func (c *char) accordBurstHeal() {

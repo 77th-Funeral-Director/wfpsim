@@ -74,7 +74,7 @@ func (c *char) c1AccordOnNa() {
 		return
 	}
 
-	c.c1Stacks = min(c.c1Stacks+1, 4)
+	c.c1Stacks = min(c.c1Stacks+1, 3)
 }
 
 func (c *char) c1AccordCaFlatDmg() float64 {
@@ -90,10 +90,10 @@ func (c *char) c1AccordCaFlatDmg() float64 {
 		return 0
 	}
 
-	scaling := 0.30 * float64(c.c1Stacks)
+	scaling := 0.20 * float64(c.c1Stacks)
 
-	if c.c1Stacks >= 4 {
-		scaling += 3.8
+	if c.c1Stacks >= 3 {
+		scaling += 3.1
 	}
 	c.c1Stacks = 0
 	c.c1CaCount++
@@ -276,4 +276,14 @@ func (c *char) c4Init() {
 			})
 		}
 	}, "hutao-c4")
+}
+
+func (c *char) c4AccordSkillFlatDmg() float64 {
+	if c.Enlightened.IsNone() {
+		return 0
+	}
+	if !c.hasAccord {
+		return 0
+	}
+	return c.TotalAtk() * 4.5
 }
