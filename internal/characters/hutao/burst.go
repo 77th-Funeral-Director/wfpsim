@@ -64,6 +64,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		Element:    attributes.Pyro,
 		Durability: 50,
 		Mult:       mult,
+		FlatDmg:    c.c4AccordBurstFlatDmg(),
 	}
 	c.Core.QueueAttack(
 		ai,

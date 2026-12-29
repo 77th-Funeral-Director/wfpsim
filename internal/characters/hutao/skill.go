@@ -135,7 +135,6 @@ func (c *char) bbtickfunc(src int, trg *enemy.Enemy) func() {
 			Element:    attributes.Pyro,
 			Durability: 25,
 			Mult:       bb[c.TalentLvlSkill()],
-			FlatDmg:    c.c4AccordSkillFlatDmg(),
 		}
 		// if cons 2, add flat dmg
 		if c.Base.Cons >= 2 {

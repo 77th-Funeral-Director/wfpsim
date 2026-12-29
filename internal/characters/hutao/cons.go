@@ -30,7 +30,7 @@ func (c *char) c1AccordInit() {
 	}
 
 	m := make([]float64, attributes.EndStatType)
-	m[attributes.DmgP] = 0.33
+	m[attributes.DmgP] = 0.2
 	c.AddAttackMod(character.AttackMod{
 		Base: modifier.NewBaseWithHitlag("hutao-c1-accord", -1),
 		Amount: func(atk *info.AttackEvent, t info.Target) []float64 {
@@ -90,7 +90,7 @@ func (c *char) c1AccordCaFlatDmg() float64 {
 		return 0
 	}
 
-	scaling := 0.20 * float64(c.c1Stacks)
+	scaling := 0.30 * float64(c.c1Stacks)
 
 	if c.c1Stacks >= 3 {
 		scaling += 3.1
@@ -278,7 +278,10 @@ func (c *char) c4Init() {
 	}, "hutao-c4")
 }
 
-func (c *char) c4AccordSkillFlatDmg() float64 {
+func (c *char) c4AccordBurstFlatDmg() float64 {
+	if c.Base.Cons < 4 {
+		return 0
+	}
 	if c.Enlightened.IsNone() {
 		return 0
 	}
